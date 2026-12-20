@@ -1,0 +1,16 @@
+GMPlayableAds contains this work of others:
+
+- The demo's font picture (source/GMPlayableAds_gml/fonts/fnt_demo) is made from Noto Sans,
+  Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic),
+  under the SIL Open Font License 1.1 (text: https://openfontlicense.org). The extension and the tool don't need it.
+
+Not included, but part of every file that the tool makes from your export:
+
+- GameMaker's HTML5 runner, Copyright YoYo Games Ltd. (https://github.com/YoYoGames/GameMaker-HTML5), under the
+  Apache License 2.0 (text: http://www.apache.org/licenses/LICENSE-2.0). The tool doesn't change its code, except with "strip_yoga",
+  which takes out the layout engine Yoga (Copyright Meta Platforms, Inc. and affiliates, MIT License).
+  Also read the terms that came with your GameMaker licence.
+
+Not included, and loaded by the page inside the networks' own ads only:
+
+- Google's exitapi.js (files for Google Ads) and TikTok's playable-sdk.js (files for TikTok), under those companies' terms.

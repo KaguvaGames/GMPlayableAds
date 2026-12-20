@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMPlayableAds_API",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMPlayableAds_API",
+  "parent":{"name":"GMPlayableAds","path":"folders/GMPlayableAds.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
