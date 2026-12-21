@@ -37,6 +37,11 @@ Tested on 2026-12-19 with GameMaker runtime 2024.14.4.268, Chrome 159 and Edge, 
 **Not tried:** no file was uploaded to any network, and no network's own preview tool or app was used. No real phone.
 Liftoff's and Moloco's rules could not be confirmed on their own pages. [TESTING.md](TESTING.md) lists what only a real upload can tell.
 
+## Support
+
+GMPlayableAds is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
+
 ## Licence
 
 Free to use, also for ads and games you sell: put "Uses GMPlayableAds by Kaguva Games" in the credits. See [LICENSE](LICENSE) and
