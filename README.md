@@ -18,6 +18,19 @@ The demo, *Sky Stack*, is a one-minute playable drawn and played from code: abou
 [Guide](docs/GUIDE.md): from GameMaker to a file for the network in five minutes, every function and every setting.
 [The networks' rules](docs/NETWORKS.md) with links and dates. [Tests](TESTING.md).
 
+## When to use it
+
+**A good choice for:**
+
+- Turning a short GameMaker game into a playable ad: one command makes the right file for each of eight ad networks.
+- Finding mistakes before you upload: a checker plays each file offline and tests the network's rules.
+
+**Better with something else:**
+
+- Publishing a whole game on the web: GameMaker's normal HTML5 export is what portals and your own site need.
+- Showing ads inside your game: that is GMAdMediation. This one makes ads that bring players to it.
+- Showing a big or slow game in seconds: a recorded video is easier. A playable must stay small, and starts at about 0.6 MB.
+
 ## Platforms and tests
 
 Tested on 2026-12-19 with GameMaker runtime 2024.14.4.268, Chrome 159 and Edge, without a window, on a Windows PC.
