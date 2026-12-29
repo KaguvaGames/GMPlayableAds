@@ -52,11 +52,11 @@ Liftoff's and Moloco's rules could not be confirmed on their own pages. [TESTING
 
 ## Support
 
-GMPlayableAds is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+GMPlayableAds is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva
 on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
 
 ## Licence
 
-Free to use, also for ads and games you sell: put "Uses GMPlayableAds by Kaguva Games" in the credits. See [LICENSE](LICENSE) and
+Free to use, also for ads and games you sell: put "Uses GMPlayableAds by Kaguva" in the credits. See [LICENSE](LICENSE) and
 [LICENSE-THIRD-PARTY.txt](LICENSE-THIRD-PARTY.txt); the [guide](docs/GUIDE.md#what-you-may-change) says what GameMaker's own licence allows.
 This project isn't made or approved by GameMaker or any ad network.
