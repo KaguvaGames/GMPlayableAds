@@ -80,10 +80,21 @@ function stack_ring(_v, _x, _y, _z, _w, _d, _grow, _wide) {
     }
 }
 
+/// A sound from samples times _loud (1: as loud as it goes). 8-bit samples: GameMaker's HTML5 runner (2024.14) plays 16-bit ones moved down and cut off.
+/// The loudest sample gets all 8 bits, and the sound's own gain makes it as loud as it was.
+function stack_make_sound(_samples, _loud, _rate) {
+    var _n = array_length(_samples), _b = buffer_create(_n, buffer_fixed, 1), _top = 0.001;
+    for (var i = 0; i < _n; i++) _top = max(_top, abs(_samples[i]));
+    for (var i = 0; i < _n; i++) buffer_write(_b, buffer_u8, 128 + round(_samples[i] / _top * 127));
+    var _snd = audio_create_buffer_sound(_b, buffer_u8, _rate, 0, _n, audio_mono);
+    audio_sound_gain(_snd, min(1, _top * _loud), 0);
+    return _snd;
+}
+
 /// A short sound made here: notes in hertz one after the other, _gap seconds apart, fading out.
 function stack_sound(_notes, _gap, _fade, _loud, _soft = 0.25) {
     var _rate = 22050, _n = ceil((array_length(_notes) * _gap + _fade * 3) * _rate);
-    var _b = buffer_create(_n * 2, buffer_fixed, 2), _sum = array_create(_n, 0);
+    var _sum = array_create(_n, 0);
     for (var k = 0; k < array_length(_notes); k++) {
         if (_notes[k] <= 0) continue;
         var _from = floor(k * _gap * _rate), _step = 2 * pi * _notes[k] / _rate, _to = min(_n, _from + floor(_fade * 5 * _rate));
@@ -92,14 +103,13 @@ function stack_sound(_notes, _gap, _fade, _loud, _soft = 0.25) {
             _sum[i] += (sin(_t * _step) + _soft * sin(_t * _step * 2) + _soft * 0.4 * sin(_t * _step * 4)) * _a;
         }
     }
-    for (var i = 0; i < _n; i++) buffer_write(_b, buffer_s16, clamp(round(_sum[i] * _loud * 20000), -32000, 32000));
-    return audio_create_buffer_sound(_b, buffer_s16, _rate, 0, _n * 2, audio_mono);
+    return stack_make_sound(_sum, _loud * 0.61, _rate);
 }
 
 /// The tune: eight chords' notes plucked softly, made to loop without a gap.
 function stack_tune() {
     var _rate = 22050, _beat = floor(_rate * 0.21), _n = _beat * 32;
-    var _b = buffer_create(_n * 2, buffer_fixed, 2), _sum = array_create(_n, 0);
+    var _sum = array_create(_n, 0);
     var _root = [261.6, 220.0, 174.6, 196.0], _steps = [1, 1.5, 2, 2.5, 3, 2.5, 2, 1.5];
     for (var k = 0; k < 32; k++) {
         var _f = _root[k div 8] * _steps[k mod 8], _minor = (k div 8) == 1 && (k mod 8 == 3 || k mod 8 == 5);
@@ -111,8 +121,7 @@ function stack_tune() {
             if (_bass) _sum[_i] += sin(t * _low) * exp(-t / 5200) * min(1, t / 200) * 0.34;
         }
     }
-    for (var i = 0; i < _n; i++) buffer_write(_b, buffer_s16, clamp(round(_sum[i] * 15000), -32000, 32000));
-    return audio_create_buffer_sound(_b, buffer_s16, _rate, 0, _n * 2, audio_mono);
+    return stack_make_sound(_sum, 0.46, _rate);
 }
 
 /// True when the page's address (or the command line) has name=1 or -name.
